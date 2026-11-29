@@ -1,0 +1,46 @@
+[package]
+name = "fidoclavio"
+version = "0.2.1"
+edition = "2021"
+description = "Unlock BitLocker drives with a FIDO2 security key (Windows)"
+build = "build.rs"
+
+[dependencies]
+eframe = "0.29"                 # GUI (egui)
+ctap-hid-fido2 = "3"            # FIDO2/CTAP2 in pure Rust (hmac-secret)
+aes-gcm = "0.10"
+hkdf = "0.12"
+sha2 = "0.10"
+rand = "0.8"
+base64 = "0.22"
+hex = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+zeroize = "1"
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+rfd = "0.15"                    # native open/save dialogs (export/import binding)
+tray-icon = "0.19"              # system tray icon and menu
+notify-rust = "4"               # Windows toast notifications
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_StationsAndDesktops",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+winresource = "0.1"             # exe icon, version info and manifest (requireAdministrator)
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
